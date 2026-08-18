@@ -1,542 +1,438 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Free Temporary Numbers | Secure Verification</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="assets/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR LISA SHOP // BLACK HAT TOOL VAULT</title>
+<meta name="description" content="MR LISA SHOP — curated developer & hacker tools. One tap redirects you to the official store.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#04070a;
+    --panel:#0a1116;
+    --panel2:#0d171d;
+    --line:#16262e;
+    --green:#00ff41;
+    --red:#ff2b4e;
+    --blue:#00d4ff;
+    --amber:#ffb300;
+    --text:#c6e8d5;
+    --dim:#5f7f6e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'JetBrains Mono',Consolas,'Courier New',monospace;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(0,212,255,.06), transparent 60%),
+      radial-gradient(700px 500px at 0% 110%, rgba(255,43,78,.05), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    line-height:1.55;
+  }
+  ::selection{background:rgba(0,255,65,.25);}
+  a{color:inherit;text-decoration:none;}
 
-    <style>
-        /* --- CSS STYLES --- */
-        :root {
-            --primary: #0052cc; 
-            --primary-dark: #0747a6;
-            --accent: #36b37e; 
-            --dark: #172b4d;
-            --text: #42526e;
-            --bg: #f4f5f7;
-            --white: #ffffff;
-            --radius: 12px;
-            --font: 'Plus Jakarta Sans', sans-serif;
-        }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:14px 4%;
+    position:sticky;top:0;z-index:100;
+    background:rgba(4,7,10,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .prompt{color:var(--green);font-weight:700;}
+  .nav-path{font-size:.9rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .nav-path b{color:var(--blue);}
+  .nav-links{display:flex;gap:20px;font-size:.82rem;color:var(--dim);white-space:nowrap;}
+  .nav-links a:hover{color:var(--green);}
+  .nav-actions{display:flex;gap:10px;align-items:center;}
+  .tgbtn{
+    border:1px solid var(--blue);color:var(--blue);
+    padding:8px 14px;border-radius:3px;font-size:.78rem;font-weight:700;
+    letter-spacing:1px;white-space:nowrap;transition:.15s;
+  }
+  .tgbtn:hover{background:var(--blue);color:#04121a;box-shadow:0 0 18px rgba(0,212,255,.4);}
+  .tgbtn.chan{border-color:var(--green);color:var(--green);}
+  .tgbtn.chan:hover{background:var(--green);color:#04120a;box-shadow:0 0 18px rgba(0,255,65,.4);}
 
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  header.hero{
+    max-width:1080px;margin:0 auto;padding:64px 4% 36px;text-align:center;
+  }
+  .hero-badge{
+    display:inline-block;
+    border:1px solid var(--line);background:var(--panel);
+    color:var(--dim);font-size:.72rem;letter-spacing:2px;
+    padding:7px 16px;border-radius:999px;margin-bottom:22px;
+  }
+  .hero-badge b{color:var(--green);}
+  header.hero h1{
+    font-size:clamp(1.9rem,5vw,3.2rem);font-weight:800;letter-spacing:3px;
+    color:var(--text);margin-bottom:14px;
+  }
+  header.hero h1 span{color:var(--green);}
+  header.hero p{
+    max-width:640px;margin:0 auto 28px;color:var(--dim);font-size:.95rem;
+  }
+  .stats{
+    display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+    font-size:.74rem;color:var(--dim);
+  }
+  .stats span{border:1px solid var(--line);background:var(--panel);padding:8px 16px;border-radius:3px;}
+  .stats b{color:var(--green);}
 
-        body {
-            font-family: var(--font);
-            background-color: var(--bg);
-            color: var(--dark);
-            height: 100vh;
-            overflow: hidden; 
-        }
+  section.quick{
+    max-width:1080px;margin:40px auto 0;padding:0 4%;
+  }
+  .section-tag{font-size:.8rem;color:var(--dim);margin-bottom:12px;}
+  .section-tag b{color:var(--amber);}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;}
+  .chip{
+    border:1px solid var(--line);background:var(--panel);
+    padding:9px 14px;font-size:.8rem;color:var(--text);border-radius:3px;transition:.15s;
+  }
+  .chip:hover{border-color:var(--green);color:var(--green);box-shadow:0 0 12px rgba(0,255,65,.15);}
+  .chip .prompt{margin-right:6px;}
 
-        /* --- LOADER WITH SAFETY TIMER --- */
-        /* If JS fails, this animation forces the loader to hide after 3.5 seconds */
-        #initial-loader {
-            position: fixed; inset: 0; background: var(--white);
-            z-index: 9999; display: flex; justify-content: center; align-items: center;
-            flex-direction: column;
-            animation: forceHide 0.5s ease-out 3.5s forwards; 
-        }
-        @keyframes forceHide { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+  .controls{
+    max-width:1240px;margin:34px auto 22px;padding:0 4%;
+    display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+  }
+  .searchbox{flex:1 1 260px;max-width:420px;position:relative;}
+  .searchbox input{
+    width:100%;padding:12px 14px 12px 40px;
+    background:var(--panel);border:1px solid var(--line);border-radius:3px;
+    color:var(--text);font-family:inherit;font-size:.88rem;outline:none;transition:.15s;
+  }
+  .searchbox input:focus{border-color:var(--green);box-shadow:0 0 12px rgba(0,255,65,.15);}
+  .searchbox::before{
+    content:"$";position:absolute;left:16px;top:50%;transform:translateY(-52%);
+    color:var(--green);font-weight:700;
+  }
+  #filters{display:flex;gap:8px;flex-wrap:wrap;}
+  .fbtn{
+    background:var(--panel);border:1px solid var(--line);color:var(--dim);
+    padding:10px 14px;font-family:inherit;font-size:.76rem;cursor:pointer;border-radius:3px;
+    transition:.15s;letter-spacing:1px;
+  }
+  .fbtn:hover{color:var(--green);border-color:var(--green);}
+  .fbtn.active{
+    background:rgba(0,255,65,.08);border-color:var(--green);color:var(--green);
+  }
 
-        .eye-container { text-align: center; }
-        .eye {
-            width: 60px; height: 60px; background: #fff; border: 3px solid var(--dark);
-            border-radius: 50%; position: relative; margin: 0 auto 15px;
-        }
-        .pupil {
-            width: 20px; height: 20px; background: var(--dark); border-radius: 50%;
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            animation: search 2s infinite;
-        }
-        @keyframes search {
-            0%, 100% { transform: translate(-50%, -50%); }
-            25% { transform: translate(-20%, -50%); }
-            50% { transform: translate(-50%, -20%); }
-            75% { transform: translate(-80%, -50%); }
-        }
+  .grid{
+    max-width:1240px;margin:0 auto;padding:6px 4% 50px;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;
+  }
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:5px;
+    display:flex;flex-direction:column;overflow:hidden;
+    transition:transform .18s,border-color .18s,box-shadow .18s;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    border-color:rgba(0,255,65,.4);
+    box-shadow:0 0 24px rgba(0,255,65,.1);
+  }
+  .tbar{
+    display:flex;align-items:center;gap:6px;
+    background:var(--panel2);border-bottom:1px solid var(--line);
+    padding:8px 12px;
+  }
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+  .d-r{background:var(--red);}
+  .d-y{background:var(--amber);}
+  .d-g{background:var(--green);}
+  .ttl{margin-left:8px;font-size:.68rem;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .tbody{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1;}
+  .cmdline{font-size:.72rem;color:var(--dim);word-break:break-all;}
+  .cmdline .gn{color:var(--green);}
+  .tbody h3{font-size:1.02rem;color:var(--text);letter-spacing:.5px;}
+  .desc{font-size:.8rem;color:var(--dim);flex:1;}
+  .meta{font-size:.68rem;display:flex;gap:10px;flex-wrap:wrap;color:var(--dim);}
+  .btn{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:6px;padding:11px 16px;
+    border:1px solid var(--green);color:var(--green);
+    font-size:.82rem;font-weight:700;letter-spacing:1px;border-radius:3px;
+    transition:.15s;background:rgba(0,255,65,.04);
+  }
+  .btn:hover{background:var(--green);color:#04120a;box-shadow:0 0 20px rgba(0,255,65,.35);}
+  .btn .arr{font-size:1rem;}
+  .nores{
+    grid-column:1/-1;text-align:center;padding:60px 0;font-size:.9rem;color:var(--dim);
+    border:1px dashed var(--line);
+  }
+  .nores .red{color:var(--red);}
+  .nores .blue{color:var(--blue);}
 
-        /* --- APP CONTAINER --- */
-        /* If JS fails, this animation forces the app to show */
-        #app-container { 
-            height: 100%; display: flex; flex-direction: column; 
-            opacity: 0; 
-            animation: forceShow 0.5s ease-out 3.5s forwards;
-        }
-        @keyframes forceShow { to { opacity: 1; } }
+  footer{
+    border-top:1px solid var(--line);padding:36px 4% 44px;text-align:center;
+    font-size:.76rem;color:var(--dim);
+  }
+  .foot-art{color:var(--green);margin-bottom:14px;font-size:.8rem;}
+  .foot-links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:16px 0;}
+  .foot-links a:hover{color:var(--blue);}
+  .foot-links a.tg{color:var(--blue);}
+  .foot-links a.chan{color:var(--green);}
+  .disclaimer{max-width:760px;margin:14px auto 0;font-size:.68rem;line-height:1.7;color:#44554c;}
+  .copy{margin-top:16px;color:#3d4d44;}
 
-        .navbar {
-            height: 60px; padding: 0 20px; background: var(--white); display: flex;
-            justify-content: space-between; align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.03); flex-shrink: 0;
-        }
-        .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.5px; }
-        .highlight { color: var(--primary); }
-        .status-tag { background: #e3fcef; color: var(--accent); font-size: 0.75rem; font-weight: 700; padding: 5px 10px; border-radius: 20px; display: flex; gap: 6px; align-items: center;}
-        .icon-btn { border: none; background: none; font-size: 1.2rem; padding: 8px; color: var(--dark); cursor: pointer; }
-
-        /* --- VIEWS --- */
-        .view { 
-            flex: 1; display: none; padding: 20px; 
-            align-items: center; justify-content: center; flex-direction: column;
-            overflow-y: auto; 
-        }
-        .active-view { display: flex; animation: fadeUp 0.4s ease-out; }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* --- COMPONENTS --- */
-        .hero-content { text-align: center; max-width: 500px; }
-        .secure-badge { 
-            display: inline-block; background: #dfe1e6; color: var(--text); 
-            padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 20px; 
-        }
-        .hero-content h1 { font-size: 2.2rem; line-height: 1.1; margin-bottom: 15px; color: var(--dark); }
-        .highlight-text { color: var(--primary); }
-        .hero-content p { color: var(--text); margin-bottom: 30px; line-height: 1.5; }
-        
-        .cta-button {
-            background: var(--primary); color: white; padding: 16px 32px; 
-            border-radius: 50px; border: none; font-weight: 700; font-size: 1rem;
-            box-shadow: 0 4px 15px rgba(0, 82, 204, 0.3); cursor: pointer;
-            transition: transform 0.1s; display: inline-flex; align-items: center; gap: 10px;
-            width: 100%; justify-content: center;
-        }
-        .cta-button:active { transform: scale(0.98); }
-
-        .card {
-            background: var(--white); padding: 30px; border-radius: 20px; width: 100%; max-width: 400px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-        }
-        .card-header { text-align: center; margin-bottom: 25px; }
-        .step-badge { font-size: 0.7rem; text-transform: uppercase; font-weight: 800; color: #b3bac5; letter-spacing: 1px; margin-bottom: 5px; }
-        
-        .whatsapp-full-btn {
-            width: 100%; background: #25D366; color: white; border: none;
-            padding: 15px; border-radius: 12px; font-weight: 700; font-size: 1rem;
-            display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
-        }
-        .divider { text-align: center; margin: 20px 0; position: relative; }
-        .divider span { background: var(--white); padding: 0 10px; color: #b3bac5; font-size: 0.75rem; font-weight: 700; position: relative; z-index: 1; }
-        .divider::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #ebecf0; }
-
-        .input-row { display: flex; gap: 10px; margin-top: 5px; }
-        input { flex: 1; padding: 12px; border: 2px solid #dfe1e6; border-radius: 10px; outline: none; font-family: inherit; transition: 0.2s; font-size: 16px; }
-        input:focus { border-color: var(--primary); }
-        #btn-verify-code { background: var(--dark); color: white; border: none; border-radius: 10px; width: 50px; cursor: pointer; }
-        #btn-verify-code:disabled { background: #ebecf0; color: #b3bac5; }
-
-        .select-box { position: relative; margin-top: 5px; }
-        select { width: 100%; appearance: none; padding: 14px; border: 2px solid #dfe1e6; border-radius: 12px; background: transparent; font-family: inherit; color: var(--dark); }
-        .select-icon { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #b3bac5; }
-        .form-group { margin-bottom: 20px; }
-        .form-group label { font-size: 0.85rem; font-weight: 700; color: var(--text); margin-left: 5px; }
-        .full-width { width: 100%; }
-
-        /* --- SUCCESS PAGE --- */
-        .success-card { text-align: center; border-top: 5px solid var(--accent); }
-        .success-icon { font-size: 3rem; color: var(--accent); margin-bottom: 15px; }
-        .number-box {
-            background: #f4f5f7; border: 2px dashed #dfe1e6; padding: 15px;
-            border-radius: 12px; display: flex; align-items: center; justify-content: space-between;
-            margin: 20px 0;
-        }
-        .flag-icon { font-size: 1.5rem; }
-        .number-text { font-family: monospace; font-size: 1.2rem; font-weight: 700; letter-spacing: 1px; color: var(--dark); }
-        .copy-icon-btn { background: white; border: 1px solid #dfe1e6; width: 35px; height: 35px; border-radius: 8px; color: var(--primary); display: flex; align-items: center; justify-content: center; }
-        .instruction-box { background: #deebff; color: #0747a6; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 0.85rem; text-align: left; }
-
-        /* --- TOAST --- */
-        #toast-box { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 10000; display: flex; flex-direction: column; gap: 10px; width: 90%; max-width: 300px; pointer-events: none; }
-        .toast { background: rgba(23, 43, 77, 0.95); color: white; padding: 12px 20px; border-radius: 8px; font-size: 0.9rem; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.2); animation: slideUp 0.3s ease; }
-        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-
-        /* --- SIDEBAR --- */
-        .sidebar { position: fixed; top: 0; left: -100%; width: 80%; max-width: 300px; height: 100%; background: white; z-index: 100; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 2px 0 20px rgba(0,0,0,0.1); }
-        .sidebar.active { left: 0; }
-        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 90; opacity: 0; visibility: hidden; transition: 0.3s; }
-        .overlay.active { opacity: 1; visibility: visible; }
-        .sidebar-header { padding: 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ebecf0; }
-        .sidebar ul { list-style: none; padding: 10px; }
-        .sidebar li { padding: 15px; border-radius: 8px; color: var(--dark); font-weight: 600; display: flex; gap: 15px; margin-bottom: 5px; }
-        .sidebar li:active { background: #ebecf0; }
-
-        @media (min-width: 768px) {
-            .card { padding: 40px; }
-        }
-    </style>
+  @media (max-width:700px){
+    .nav-links{display:none;}
+  }
+</style>
 </head>
 <body>
 
-    <!-- LOADER -->
-    <div id="initial-loader">
-        <div class="eye-container">
-            <div class="eye">
-                <div class="pupil"></div>
-            </div>
-            <p class="loading-text">Establishing Secure Link...</p>
-        </div>
-    </div>
+<nav>
+  <div class="nav-path">
+    <span class="prompt">root@mr-lisa:~$</span> <b>cd</b> /var/vault
+  </div>
+  <div class="nav-links">
+    <a href="#tools">~/tools</a>
+    <a href="#quick">~/quick-cmds</a>
+    <a href="#about">~/about</a>
+  </div>
+  <div class="nav-actions">
+    <a class="tgbtn chan" href="https://t.me/privatemrlisasi001" target="_blank" rel="noopener">[ JOIN CHANNEL ]</a>
+    <a class="tgbtn" href="tg://openmessage?user_id=8458016572" rel="noopener">[ DM ME ]</a>
+  </div>
+</nav>
 
-    <!-- MAIN APP -->
-    <div id="app-container">
-        
-        <!-- Navigation -->
-        <nav class="navbar">
-            <div class="nav-left">
-                <button id="menu-btn" class="icon-btn"><i class="fa-solid fa-bars"></i></button>
-                <span class="brand">Free<span class="highlight">Sim</span></span>
-            </div>
-            <div class="nav-right">
-                <span class="status-tag"><i class="fa-solid fa-wifi"></i> Online</span>
-            </div>
-        </nav>
+<header class="hero">
+  <div class="hero-badge">SECURE VAULT // v2.1 <b>ONLINE</b></div>
+  <h1>MR LISA <span>SHOP</span></h1>
+  <p>Curated tools, APIs and bot-building resources for developers and security professionals. Every link redirects to the official source.</p>
+  <div class="stats">
+    <span>[+] TOOLS ONLINE: <b id="statTools">0</b></span>
+    <span>[+] CATEGORIES: <b>7</b></span>
+    <span>[+] REDIRECTS: <b>100% OFFICIAL</b></span>
+    <span>[+] ENCRYPTION: <b>AES-256</b></span>
+  </div>
+</header>
 
-        <!-- Sidebar -->
-        <div id="sidebar" class="sidebar">
-            <div class="sidebar-header">
-                <h3>Menu</h3>
-                <button id="close-menu"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <ul>
-                <li onclick="location.reload()"><i class="fa-solid fa-house"></i> Home</li>
-                <li id="nav-about"><i class="fa-solid fa-circle-info"></i> How it works</li>
-            </ul>
-        </div>
-        <div id="overlay" class="overlay"></div>
+<section class="quick" id="quick">
+  <div class="section-tag">$ <b>QUICK_CMDS</b> one-tap little utilities</div>
+  <div class="chips" id="quickchips"></div>
+</section>
 
-        <!-- 1. LANDING VIEW -->
-        <section id="view-landing" class="view active-view">
-            <div class="hero-content">
-                <div class="secure-badge">
-                    <i class="fa-solid fa-shield-check"></i> Verified Free Service
-                </div>
-                <h1>Temporary SMS Numbers <br><span class="highlight-text">For Everyone.</span></h1>
-                <p>Receive SMS verification codes instantly without exposing your real number. 100% Free charitable initiative.</p>
-                
-                <div class="hero-actions">
-                    <button id="btn-get-started" class="cta-button">
-                        Get Your Number <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
-        </section>
+<div class="controls" id="tools">
+  <div class="searchbox">
+    <input type="text" id="q" placeholder="search tools..." oninput="renderTools()" autocomplete="off">
+  </div>
+  <div id="filters"></div>
+</div>
 
-        <!-- 2. VERIFICATION VIEW -->
-        <section id="view-verification" class="view">
-            <div class="card">
-                <div class="card-header">
-                    <div class="step-badge">Step 1 of 2</div>
-                    <h2>Verify Humanity</h2>
-                    <p>To keep this service free, please request an access code.</p>
-                </div>
+<div class="grid" id="grid"></div>
 
-                <button id="btn-whatsapp-request" class="whatsapp-full-btn">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span>Get Access Code</span>
-                </button>
-                
-                <div class="divider"><span>THEN</span></div>
+<footer id="about">
+  <div class="foot-art">└─[ mr-lisa:~/vault ]─[ status: ONLINE ]</div>
+  <div class="foot-links">
+    <a href="#tools">~/tools</a>
+    <a href="#quick">~/quick-cmds</a>
+    <a class="chan" href="https://t.me/privatemrlisasi001" target="_blank" rel="noopener">[ JOIN CHANNEL ]</a>
+    <a class="tg" href="tg://openmessage?user_id=8458016572" rel="noopener">[ SUPPORT ON TELEGRAM ]</a>
+  </div>
+  <p class="disclaimer">
+    MR LISA SHOP is a directory + redirect service. We do not host, modify or redistribute any software.
+    Every button redirects you to the official vendor store or download page. All trademarks belong to their owners.
+    Respect local laws — only use these tools on systems you own or are authorized to test.
+  </p>
+  <p class="copy">© 2026 MR LISA SHOP // ALL RIGHTS RESERVED // ROOT@MR-LISA</p>
+</footer>
 
-                <div class="input-area">
-                    <label>Enter Access Code</label>
-                    <div class="input-row">
-                        <input type="text" id="input-access-code" placeholder="ex: FREE2025" disabled>
-                        <button id="btn-verify-code" disabled>
-                            <i class="fa-solid fa-check"></i>
-                        </button>
-                    </div>
-                    <p class="tiny-hint" style="font-size: 0.7rem; color: #888; margin-top: 8px;">Input unlocks after clicking WhatsApp button.</p>
-                </div>
-            </div>
-        </section>
+<script>
+const TOOLS = [
+  { n:"Burp Suite Professional", d:"Industry-standard web vulnerability scanner and intercepting proxy for web app pentesting.", c:"pentest", t:"commercial", u:"https://portswigger.net/burp/pro" },
+  { n:"OWASP ZAP", d:"Free open-source web app scanner with automated scanners and CI pipeline support.", c:"pentest", t:"free", u:"https://www.zaproxy.org/download/" },
+  { n:"Metasploit Framework", d:"Exploit development and execution framework for penetration testing and red teaming.", c:"pentest", t:"free", u:"https://www.metasploit.com/" },
+  { n:"SQLMap", d:"Automated detection and exploitation of SQL injection flaws in web applications.", c:"pentest", t:"free", u:"https://sqlmap.org/" },
+  { n:"Nuclei", d:"Fast vulnerability scanner built on YAML templates — find CVEs and misconfigs at scale.", c:"pentest", t:"free", u:"https://github.com/projectdiscovery/nuclei/releases" },
+  { n:"BeEF", d:"Browser Exploitation Framework — test client-side attacks against modern browsers.", c:"pentest", t:"free", u:"https://github.com/beefproject/beef" },
+  { n:"Nessus Professional", d:"Enterprise vulnerability scanner with the largest plugin database for compliance.", c:"pentest", t:"commercial", u:"https://www.tenable.com/products/nessus" },
+  { n:"Flipper Zero", d:"Portable multi-tool for pentesters and radio enthusiasts — ships from the official store.", c:"pentest", t:"commercial", u:"https://flipperzero.one/" },
+  { n:"LISA WhatsApp Ban Appeal", d:"End-to-end help with WhatsApp account suspensions — appeal documentation, evidence preparation and escalation handled over Telegram.", c:"pentest", t:"freemium", tg:1 },
+  { n:"LISA Bug Bounty Bot", d:"Custom automation bot for bug bounty recon, alerting and reporting workflows — built to order, contact on Telegram.", c:"pentest", t:"commercial", tg:1 },
 
-        <!-- 3. DASHBOARD VIEW -->
-        <section id="view-dashboard" class="view">
-            <div class="card">
-                <div class="card-header">
-                    <div class="step-badge">Step 2 of 2</div>
-                    <h2>Configuration</h2>
-                </div>
+  { n:"Shodan", d:"Search engine for internet-connected devices. Find exposed services, cameras, ICS.", c:"osint", t:"freemium", u:"https://www.shodan.io/" },
+  { n:"Maltego", d:"OSINT and graph link analysis — map relationships between people, domains, infrastructure.", c:"osint", t:"commercial", u:"https://www.maltego.com/downloads/" },
+  { n:"theHarvester", d:"Gather emails, subdomains, hosts and employee names from public sources.", c:"osint", t:"free", u:"https://github.com/laramies/theHarvester" },
+  { n:"Amass", d:"OWASP attack surface mapping and external asset discovery in depth.", c:"osint", t:"free", u:"https://github.com/owasp-amass/amass" },
+  { n:"SpiderFoot", d:"Automated OSINT collection and correlation with 200+ built-in modules.", c:"osint", t:"free", u:"https://www.spiderfoot.net/" },
+  { n:"OSINT Framework", d:"Web-based collection of free OSINT tools organized by category.", c:"osint", t:"free", u:"https://osintframework.com/" },
+  { n:"Sherlock", d:"Find usernames across 400+ social networks from a single handle.", c:"osint", t:"free", u:"https://github.com/sherlock-project/sherlock" },
+  { n:"PhoneInfoga", d:"Advanced phone number OSINT and footprinting tool.", c:"osint", t:"free", u:"https://github.com/sundowndev/phoneinfoga" },
+  { n:"GHunt", d:"OSINT tool to extract information from Google accounts and services.", c:"osint", t:"free", u:"https://github.com/mxrch/GHunt" },
+  { n:"Photon", d:"Lightning-fast crawler built for OSINT — extracts URLs, emails, files, secrets.", c:"osint", t:"free", u:"https://github.com/s0md3v/Photon" },
+  { n:"ExifTool", d:"Read, write and edit metadata in images, documents and media files.", c:"osint", t:"free", u:"https://exiftool.org/" },
+  { n:"Recon-ng", d:"Full-featured web reconnaissance framework with modules for OSINT gathering.", c:"osint", t:"free", u:"https://github.com/lanmaster53/recon-ng" },
 
-                <div class="form-stack">
-                    <div class="form-group">
-                        <label>Select Country</label>
-                        <div class="select-box">
-                            <select id="country-select">
-                                <option value="" selected disabled>Choose Location...</option>
-                            </select>
-                            <div class="select-icon"><i class="fa-solid fa-chevron-down"></i></div>
-                        </div>
-                    </div>
+  { n:"VirusTotal", d:"Scan files and URLs against 70+ antivirus engines via web UI or API.", c:"api", t:"freemium", u:"https://www.virustotal.com/" },
+  { n:"Have I Been Pwned", d:"Check if emails and passwords appear in known data breaches.", c:"api", t:"free", u:"https://haveibeenpwned.com/" },
+  { n:"SecurityTrails", d:"Historical DNS, WHOIS and subdomain data with a powerful REST API.", c:"api", t:"freemium", u:"https://securitytrails.com/" },
+  { n:"Censys", d:"Attack-surface search and internet-wide scanning data via API.", c:"api", t:"freemium", u:"https://search.censys.io/" },
+  { n:"ipinfo.io", d:"IP geolocation, ASN, carrier and privacy-detection data via simple API.", c:"api", t:"freemium", u:"https://ipinfo.io/" },
+  { n:"ip-api", d:"Free JSON/XML IP geolocation API — no key required for basic use.", c:"api", t:"free", u:"https://ip-api.com/" },
+  { n:"URLScan.io", d:"Scan and analyze any website URL, screenshot it and dump its requests.", c:"api", t:"freemium", u:"https://urlscan.io/" },
+  { n:"Hybrid Analysis", d:"Free malware sandbox with automated threat intel reports via API.", c:"api", t:"free", u:"https://www.hybrid-analysis.com/" },
+  { n:"GreyNoise", d:"Filter internet noise — know if an IP is scanning or attacking the internet.", c:"api", t:"freemium", u:"https://www.greynoise.io/" },
 
-                    <div class="form-group">
-                        <label>Select Service</label>
-                        <div class="select-box">
-                            <select id="service-select">
-                                <option value="" selected disabled>Choose Service...</option>
-                                <option value="WhatsApp">WhatsApp</option>
-                                <option value="Telegram">Telegram</option>
-                                <option value="Facebook">Facebook</option>
-                                <option value="Google">Google / Gmail</option>
-                                <option value="TikTok">TikTok</option>
-                                <option value="Twitter">Twitter / X</option>
-                                <option value="Instagram">Instagram</option>
-                                <option value="Other">Other</option>
-                            </select>
-                            <div class="select-icon"><i class="fa-solid fa-chevron-down"></i></div>
-                        </div>
-                    </div>
-                </div>
+  { n:"Telegram Bot API", d:"The official HTTP API for building Telegram bots — messages, keyboards, payments, webhooks.", c:"bots", t:"free", u:"https://core.telegram.org/bots/api" },
+  { n:"BotFather", d:"Official Telegram bot that creates and manages your bots — get your API token here.", c:"bots", t:"free", u:"https://t.me/botfather" },
+  { n:"Telegram Mini Apps API", d:"Build full HTML/JS mini apps that run inside Telegram chats — the modern 'mini bots' platform.", c:"bots", t:"free", u:"https://core.telegram.org/bots/webapps" },
+  { n:"WhatsApp Business Cloud API", d:"Meta's official API for WhatsApp business messaging — send/receive messages, templates, webhooks.", c:"bots", t:"freemium", u:"https://developers.facebook.com/docs/whatsapp/cloud-api" },
+  { n:"WhatsApp Business Management API", d:"Manage WhatsApp Business accounts, phone numbers and message templates at scale.", c:"bots", t:"freemium", u:"https://developers.facebook.com/docs/whatsapp/business-management-api" },
+  { n:"Baileys", d:"Open-source TypeScript library for building WhatsApp bots and automation tools.", c:"bots", t:"free", u:"https://github.com/WhiskeySockets/Baileys" },
+  { n:"whatsapp-web.js", d:"Node.js library for building WhatsApp bots on WhatsApp Web sessions.", c:"bots", t:"free", u:"https://wwebjs.dev/" },
+  { n:"WPPConnect", d:"Open-source WhatsApp automation library with a ready-to-use API server.", c:"bots", t:"free", u:"https://wppconnect.io/" },
+  { n:"Telegraf", d:"Modern Telegram bot framework for Node.js — fast, tiny, battle-tested.", c:"bots", t:"free", u:"https://telegraf.js.org/" },
+  { n:"grammY", d:"Telegram bot framework for Node.js and Deno with a huge plugin ecosystem.", c:"bots", t:"free", u:"https://grammy.dev/" },
+  { n:"python-telegram-bot", d:"The official Python wrapper for the Telegram Bot API.", c:"bots", t:"free", u:"https://github.com/python-telegram-bot/python-telegram-bot" },
+  { n:"Twilio WhatsApp API", d:"Send and receive WhatsApp messages through Twilio's cloud communication platform.", c:"bots", t:"freemium", u:"https://www.twilio.com/whatsapp" },
+  { n:"OpenAI API", d:"GPT-4o and assistants API — the brain for smart WhatsApp and Telegram bots.", c:"bots", t:"freemium", u:"https://platform.openai.com/" },
+  { n:"Anthropic Claude API", d:"Claude models for long-context reasoning, coding and natural conversation in bots.", c:"bots", t:"freemium", u:"https://www.anthropic.com/api" },
+  { n:"Google Gemini API", d:"Multimodal Gemini models — text, vision, audio and code generation for bots.", c:"bots", t:"freemium", u:"https://ai.google.dev/" },
+  { n:"Groq API", d:"Ultra-fast LLM inference — run open models like Llama at lightning speed in bots.", c:"bots", t:"freemium", u:"https://groq.com/" },
+  { n:"Mistral AI API", d:"Open-weight Mistral models for chat, function calling and embeddings.", c:"bots", t:"freemium", u:"https://mistral.ai/" },
+  { n:"Cohere API", d:"Enterprise-grade LLMs, RAG toolkits and embeddings for bot memory.", c:"bots", t:"freemium", u:"https://cohere.com/" },
+  { n:"ElevenLabs API", d:"Ultra-realistic text-to-speech voices for voice-enabled WhatsApp and Telegram bots.", c:"bots", t:"freemium", u:"https://elevenlabs.io/api" },
+  { n:"Deepgram API", d:"Speech-to-text transcription and voice AI for building voice bots.", c:"bots", t:"freemium", u:"https://deepgram.com/" },
+  { n:"AssemblyAI API", d:"Audio intelligence — transcription, summarization and speaker diarization.", c:"bots", t:"freemium", u:"https://www.assemblyai.com/" },
+  { n:"Stability AI API", d:"Stable Diffusion image generation models for creative bot features.", c:"bots", t:"freemium", u:"https://platform.stability.ai/" },
+  { n:"Replicate API", d:"Run thousands of open-source AI models — images, video, audio — with one API.", c:"bots", t:"freemium", u:"https://replicate.com/" },
+  { n:"Hugging Face Inference API", d:"Serverless access to 500k+ models for classification, generation and more.", c:"bots", t:"freemium", u:"https://huggingface.co/inference-api" },
+  { n:"LangChain", d:"The framework for building LLM-powered bot logic with tools, memory and agents.", c:"bots", t:"free", u:"https://www.langchain.com/" },
+  { n:"Pinecone", d:"Vector database for long-term bot memory, RAG and semantic search.", c:"bots", t:"freemium", u:"https://www.pinecone.io/" },
+  { n:"Qdrant", d:"Open-source vector search engine for bot memory and semantic matching.", c:"bots", t:"free", u:"https://qdrant.tech/" },
+  { n:"Redis", d:"In-memory cache, queues and session store that keeps bots fast and stateless.", c:"bots", t:"freemium", u:"https://redis.io/" },
+  { n:"Supabase", d:"Open-source Postgres backend — auth, database and realtime for bot state.", c:"bots", t:"freemium", u:"https://supabase.com/" },
+  { n:"Firebase", d:"Google's app backend — realtime database, auth and push notifications for bots.", c:"bots", t:"freemium", u:"https://firebase.google.com/" },
+  { n:"Stripe API", d:"Accept payments inside bots — invoices, subscriptions and payouts.", c:"bots", t:"freemium", u:"https://stripe.com/docs/api" },
+  { n:"PayPal API", d:"Payments and payouts integration for commercial bots.", c:"bots", t:"freemium", u:"https://developer.paypal.com/" },
+  { n:"Paystack API", d:"African payments made simple — cards, transfers, USSD inside your bots.", c:"bots", t:"freemium", u:"https://paystack.com/docs" },
+  { n:"Flutterwave API", d:"Pan-African payments — accept and settle payments across 30+ countries.", c:"bots", t:"freemium", u:"https://developer.flutterwave.com/" },
+  { n:"Google Cloud Translation API", d:"Translate bot messages into 100+ languages automatically.", c:"bots", t:"freemium", u:"https://cloud.google.com/translate" },
+  { n:"DeepL API", d:"High-quality neural machine translation for bot content.", c:"bots", t:"freemium", u:"https://www.deepl.com/pro-api" },
+  { n:"SendGrid API", d:"Transactional email delivery from your bots — receipts, OTPs, reports.", c:"bots", t:"freemium", u:"https://sendgrid.com/" },
+  { n:"Resend API", d:"Modern developer-first email API for bot notifications.", c:"bots", t:"freemium", u:"https://resend.com/" },
+  { n:"Cloudinary API", d:"Media upload, transformation and delivery — images and video for bots.", c:"bots", t:"freemium", u:"https://cloudinary.com/" },
+  { n:"ImgBB API", d:"Free image hosting with a simple upload API for sharing media.", c:"bots", t:"free", u:"https://api.imgbb.com/" },
+  { n:"QR Code API", d:"Generate QR codes on the fly — payments, links, Wi-Fi — right in your bot.", c:"bots", t:"free", u:"https://api.qrserver.com/" },
+  { n:"Zapier API", d:"Connect your bots to 7000+ apps with zero-code automation.", c:"bots", t:"freemium", u:"https://zapier.com/" },
 
-                <button id="btn-assign-number" class="cta-button full-width">
-                    Get Number Now
-                </button>
-            </div>
-        </section>
+  { n:"Nmap", d:"Network discovery and security scanning — the de-facto port enumeration standard.", c:"network", t:"free", u:"https://nmap.org/download.html" },
+  { n:"Wireshark", d:"World's most popular network protocol analyzer for deep packet inspection.", c:"network", t:"free", u:"https://www.wireshark.org/download.html" },
+  { n:"Aircrack-ng", d:"Complete Wi-Fi security assessment suite: monitoring, attacking, testing, cracking.", c:"network", t:"free", u:"https://www.aircrack-ng.org/downloads.html" },
+  { n:"Kali Linux", d:"The go-to offensive security distro packed with hundreds of pentesting tools.", c:"network", t:"free", u:"https://www.kali.org/get-kali/" },
+  { n:"BetterCAP", d:"Swiss-army knife for network attacks, monitoring and MITM testing.", c:"network", t:"free", u:"https://www.bettercap.org/" },
+  { n:"Masscan", d:"The fastest internet port scanner — scans the entire internet in minutes.", c:"network", t:"free", u:"https://github.com/robertdavidgraham/masscan" },
+  { n:"Zmap", d:"Fast single-packet network scanner designed for internet-wide surveys.", c:"network", t:"free", u:"https://github.com/zmap/zmap" },
 
-        <!-- 4. SUCCESS VIEW -->
-        <section id="view-success" class="view">
-            <div class="card success-card">
-                <div class="success-icon">
-                    <i class="fa-solid fa-check"></i>
-                </div>
-                <h2>Number Active</h2>
-                <p class="success-sub">This number is reserved for you.</p>
+  { n:"Hashcat", d:"World's fastest password recovery tool — GPU cracking, hundreds of hash types.", c:"crack", t:"free", u:"https://hashcat.net/hashcat/" },
+  { n:"John the Ripper", d:"Legendary offline password cracker with a huge hash format library.", c:"crack", t:"free", u:"https://www.openwall.com/john/" },
+  { n:"Hydra", d:"Parallelized network login cracker supporting dozens of protocols.", c:"crack", t:"free", u:"https://github.com/vanhauser-thc/thc-hydra" },
+  { n:"Medusa", d:"Parallel brute-forcer for remote authentication services.", c:"crack", t:"free", u:"https://github.com/jmk-foofus/medusa" },
+  { n:"CrackStation", d:"Online free password hash lookup using massive pre-computed tables.", c:"crack", t:"free", u:"https://crackstation.net/" },
+  { n:"SecLists", d:"The essential collection of wordlists and payloads for testing and cracking.", c:"crack", t:"free", u:"https://github.com/danielmiessler/SecLists" },
 
-                <div class="number-box">
-                    <div class="flag-icon" id="display-flag">&#127482;&#127480;</div>
-                    <div class="number-text" id="display-number">Loading...</div>
-                    <button id="btn-copy" class="copy-icon-btn"><i class="fa-regular fa-copy"></i></button>
-                </div>
+  { n:"Visual Studio Code", d:"Free, lightweight code editor with an enormous extension marketplace.", c:"dev", t:"free", u:"https://code.visualstudio.com/download" },
+  { n:"GitHub Copilot", d:"AI pair programmer that suggests code in your editor — individual & business plans.", c:"dev", t:"commercial", u:"https://github.com/features/copilot/plans" },
+  { n:"Postman", d:"API development and testing platform for building, testing, documenting REST APIs.", c:"dev", t:"freemium", u:"https://www.postman.com/downloads/" },
+  { n:"Ghidra", d:"NSA's free reverse-engineering suite with powerful decompiler and scriptable API.", c:"dev", t:"free", u:"https://ghidra-sre.org/" },
+  { n:"IDA Pro", d:"The industry-standard disassembler and debugger for reverse engineering.", c:"dev", t:"commercial", u:"https://hex-rays.com/ida-pro" },
+  { n:"Docker Desktop", d:"Build, ship and run containerized applications anywhere.", c:"dev", t:"freemium", u:"https://www.docker.com/products/docker-desktop/" },
+  { n:"Git", d:"The distributed version control system used by developers worldwide.", c:"dev", t:"free", u:"https://git-scm.com/downloads" }
+];
 
-                <div class="instruction-box">
-                    <p><strong>Action Required:</strong> Click below to request your specific SMS code via our automated bot.</p>
-                </div>
+const QUICK = [
+  ["ipinfo.io", "https://ipinfo.io"],
+  ["crt.sh", "https://crt.sh"],
+  ["dns.google", "https://dns.google"],
+  ["urlscan.io", "https://urlscan.io"],
+  ["ifconfig.me", "https://ifconfig.me"],
+  ["viewdns.info", "https://viewdns.info"]
+];
 
-                <button id="btn-request-sms" class="whatsapp-full-btn">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    Request SMS Code
-                </button>
-            </div>
-        </section>
+const CATS = { all:"ALL", pentest:"PENTEST", osint:"OSINT", api:"API", bots:"BOT APIS", network:"NETWORK", crack:"CRACK", dev:"DEV" };
+const CATCOLOR = { pentest:"var(--red)", osint:"var(--blue)", api:"var(--blue)", bots:"var(--green)", network:"var(--green)", crack:"var(--amber)", dev:"var(--amber)" };
+const TAGCLS = { free:"#00ff41", freemium:"#00d4ff", commercial:"#ff2b4e" };
 
-    </div>
-    
-    <!-- Toast Notification -->
-    <div id="toast-box"></div>
+const TG_LINK = "tg://openmessage?user_id=8458016572";
+const TG_CHANNEL = "https://t.me/privatemrlisasi001";
 
-    <!-- MAIN SCRIPT (LOGIC) -->
-    <script>
-        // --- CONFIGURATION ---
-        const BOT_NUMBER = "919712324512";
+let activeCat = "all";
 
-        // --- FULL INVENTORY (From Initial Requirements) ---
-        // Added back all 13 countries you originally wanted
-        const NUMBERS = {
-            "USA": { flag: "&#127482;&#127480;", pool: ["+13324655723", "+18578329806", "+13324651078", "+16142073008", "+18756983490", "+12075037862", "+18333022124", "+18333180584", "+18152611047"] },
-            "United Kingdom": { flag: "&#127468;&#127463;", pool: ["+447949338056", "+447481916733", "+447367211583", "+447475352330", "+447367524129", "+447598328098", "+447949338055", "+447598328057", "+447475355392", "+447598328056"] },
-            "Netherlands": { flag: "&#127475;&#127473;", pool: ["+31620268917", "+31620706483", "+31612776705", "+31620185296", "+31620171677", "+31653682942"] },
-            "Germany": { flag: "&#127465;&#127466;", pool: ["+4915777103276"] },
-            "Spain": { flag: "&#127466;&#127480;", pool: ["+34646814896", "+34620239057", "+34676784008", "+34628152325", "+34696845618"] },
-            "Israel": { flag: "&#127470;&#127473;", pool: ["+972503816969", "+972552603210"] },
-            "India": { flag: "&#127470;&#127475;", pool: ["+917428730894", "+917428723247"] },
-            "Croatia": { flag: "&#127469;&#127479;", pool: ["+385915802296", "+385917962212", "+385917370284", "+385919831698", "+385919823099", "+385915982071"] },
-            "Mexico": { flag: "&#127474;&#127485;", pool: ["+522142296758"] },
-            "Brazil": { flag: "&#127463;&#127479;", pool: ["+559551583801"] },
-            "Nigeria": { flag: "&#127475;&#127468;", pool: ["+2348153353131", "+2349094264199", "+2347044838902", "+2347061000491", "+2348152611047"] },
-            "Uganda": { flag: "&#127482;&#127468;", pool: ["+256740497363", "+256747808916", "+256742807524", "+256758276630"] },
-            "South Africa": { flag: "&#127487;&#127462;", pool: ["+27635505591"] }
-        };
+function esc(s){
+  return s.replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
 
-        // --- STATE ---
-        let userData = { assignedNumber: null, assignedCountry: null, service: null };
+function renderFilters(){
+  document.getElementById("filters").innerHTML = Object.entries(CATS).map(([k,v]) =>
+    `<button class="fbtn ${k===activeCat?"active":""}" data-cat="${k}" onclick="setCat('${k}',this)">[ ${v} ]</button>`
+  ).join("");
+}
 
-        // --- INIT LOGIC (Prevents Stalling) ---
-        function initApp() {
-            const loader = document.getElementById('initial-loader');
-            const app = document.getElementById('app-container');
-            
-            // Clear CSS animations
-            loader.style.animation = 'none';
-            app.style.animation = 'none';
+function setCat(k, btn){
+  activeCat = k;
+  renderFilters();
+  renderTools();
+}
 
-            // Hard hide/show
-            loader.style.opacity = '0';
-            setTimeout(() => { loader.style.visibility = 'hidden'; }, 500);
-            app.style.opacity = '1';
+function renderTools(){
+  const q = (document.getElementById("q").value || "").trim().toLowerCase();
+  const grid = document.getElementById("grid");
+  const list = TOOLS.filter(t =>
+    (activeCat === "all" || t.c === activeCat) &&
+    (!q || (t.n + " " + t.d + " " + t.c).toLowerCase().includes(q))
+  );
 
-            // Restore State
-            try {
-                const saved = localStorage.getItem('tempNum_data');
-                if (saved) userData = JSON.parse(saved);
-            } catch (e) {}
+  if (!list.length){
+    grid.innerHTML = `<div class="nores"><span class="red">[!] ERROR:</span> no tools match '<span class="blue">${esc(q)}</span>' — try another query.</div>`;
+    return;
+  }
 
-            if (userData.assignedNumber) {
-                showView('view-success');
-                renderSuccess();
-            }
-            populateCountries();
-        }
+  grid.innerHTML = list.map(t => {
+    const catLabel = CATS[t.c] || t.c.toUpperCase();
+    const catColor = CATCOLOR[t.c] || "var(--green)";
+    const licColor = TAGCLS[t.t] || "#00ff41";
+    const href = t.tg ? TG_LINK : t.u;
+    const btnLabel = t.tg ? "[ CONTACT ON TELEGRAM ]" : "$ open --store";
+    return `
+    <article class="card">
+      <div class="tbar">
+        <span class="dot d-r"></span><span class="dot d-y"></span><span class="dot d-g"></span>
+        <span class="ttl">root@vault:~/tools/${esc(t.c)}</span>
+      </div>
+      <div class="tbody">
+        <p class="cmdline"><span class="prompt">root@vault:~$</span> open --tool <span class="gn">${esc(t.n)}</span></p>
+        <h3>${esc(t.n)}</h3>
+        <p class="desc">${esc(t.d)}</p>
+        <p class="meta">
+          <span style="color:${catColor}">[ ${catLabel} ]</span>
+          <span style="color:${licColor}">LICENSE: ${t.t.toUpperCase()}</span>
+        </p>
+        <a class="btn" href="${href}" target="_blank" rel="noopener nofollow">
+          <span><span class="prompt">$</span> ${btnLabel}</span>
+          <span class="arr">→</span>
+        </a>
+      </div>
+    </article>`;
+  }).join("");
+}
 
-        // Force Load triggers
-        window.addEventListener('load', initApp);
-        setTimeout(initApp, 3000); // Backup Trigger
+function renderQuick(){
+  document.getElementById("quickchips").innerHTML = QUICK.map(([label, url]) =>
+    `<a class="chip" href="${url}" target="_blank" rel="noopener nofollow"><span class="prompt">$</span> ${label}</a>`
+  ).join("");
+}
 
-        // --- VIEW MANAGER ---
-        function showView(id) {
-            document.querySelectorAll('.view').forEach(el => el.classList.remove('active-view'));
-            document.getElementById(id).classList.add('active-view');
-        }
-
-        // --- INTERACTION HANDLERS ---
-        
-        // Landing
-        document.getElementById('btn-get-started').onclick = function() {
-            showView('view-verification');
-        };
-
-        // Verification Step
-        document.getElementById('btn-whatsapp-request').onclick = function() {
-            // Combine the Text Config + the User Request
-            const safeConfig = window.TEXT_CONFIG || "";
-            const msg = safeConfig + "\n\nHello! I would like to request an access code to receive a free temporary phone number for verification purposes. Thank you!";
-            
-            window.open(`https://wa.me/${BOT_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
-            
-            setTimeout(() => {
-                const input = document.getElementById('input-access-code');
-                input.disabled = false;
-                input.placeholder = "Enter code here...";
-                showToast("Please enter the code sent");
-            }, 1500);
-        };
-
-        // Unlock Verification Button
-        document.getElementById('input-access-code').addEventListener('input', function(e) {
-            const btn = document.getElementById('btn-verify-code');
-            if(e.target.value.length > 2) {
-                btn.disabled = false;
-                btn.style.background = "#0052cc";
-            }
-        });
-
-        // Verify Click
-        document.getElementById('btn-verify-code').onclick = function() {
-            showToast("Verification Successful!");
-            setTimeout(() => showView('view-dashboard'), 500);
-        };
-
-        // Dashboard Population
-        function populateCountries() {
-            const sel = document.getElementById('country-select');
-            sel.innerHTML = '<option value="" selected disabled>Choose Location...'; 
-            
-            // Loop through all 13 countries in inventory
-            for (let country in NUMBERS) {
-                const opt = document.createElement('option');
-                opt.value = country;
-                opt.textContent = `${NUMBERS[country].flag} ${country} (${NUMBERS[country].pool.length})`;
-                sel.appendChild(opt);
-            }
-        }
-
-        // Assign Number
-        document.getElementById('btn-assign-number').onclick = function() {
-            const country = document.getElementById('country-select').value;
-            const service = document.getElementById('service-select').value;
-
-            if (!country || !service) {
-                showToast("Please select Country & Service");
-                return;
-            }
-
-            if (userData.assignedNumber) {
-                showToast("You already have a number!");
-                showView('view-success');
-                return;
-            }
-
-            const pool = NUMBERS[country].pool;
-            const randomNum = pool[Math.floor(Math.random() * pool.length)];
-
-            userData = { assignedNumber: randomNum, assignedCountry: country, service: service };
-            
-            // Save to LocalStorage
-            try { localStorage.setItem('tempNum_data', JSON.stringify(userData)); } catch(e){}
-
-            renderSuccess();
-            showView('view-success');
-        };
-
-        // Success Page
-        function renderSuccess() {
-            document.getElementById('display-number').textContent = userData.assignedNumber;
-            document.getElementById('display-flag').textContent = NUMBERS[userData.assignedCountry] ? NUMBERS[userData.assignedCountry].flag : "&#127760;";
-
-            // Setup Request SMS Button
-            document.getElementById('btn-request-sms').onclick = function() {
-                const safeConfig = window.TEXT_CONFIG || "";
-                const userRequest = `\n\nHello! I have gotten the number I need SMS Code for ${userData.service} on number ${userData.assignedNumber} (${userData.assignedCountry}).`;
-                
-                const fullMsg = safeConfig + userRequest;
-                window.open(`https://wa.me/${BOT_NUMBER}?text=${encodeURIComponent(fullMsg)}`, '_blank');
-            };
-
-            // Setup Copy Button
-            document.getElementById('btn-copy').onclick = function() {
-                navigator.clipboard.writeText(userData.assignedNumber);
-                showToast("Copied to clipboard");
-            };
-        }
-
-        // Menu Handlers
-        const sidebar = document.getElementById('sidebar');
-        const overlay = document.getElementById('overlay');
-        
-        document.getElementById('menu-btn').onclick = () => { sidebar.classList.add('active'); overlay.classList.add('active'); };
-        const closeMenu = () => { sidebar.classList.remove('active'); overlay.classList.remove('active'); };
-        document.getElementById('close-menu').onclick = closeMenu;
-        overlay.onclick = closeMenu;
-
-        function showToast(msg) {
-            const box = document.getElementById('toast-box');
-            const t = document.createElement('div');
-            t.className = 'toast'; t.textContent = msg;
-            box.appendChild(t);
-            setTimeout(() => t.remove(), 3000);
-        }
-    </script>
-
-    <!-- CONFIG SCRIPT (SAFE ZONE) -->
-    <script>
-        // &#11015;&#65039;&#11015;&#65039;&#11015;&#65039; PASTE YOUR LONG TEXT BELOW BETWEEN THE BACKTICKS (` `) &#11015;&#65039;&#11015;&#65039;&#11015;&#65039;
-        
-        window.TEXT_CONFIG = `https://wa.me/+923243992036?text=https://wa.me/2349022512615?text=Unete a MI Grupo se vale todo!! Caceras xxx vale CP Only fans Morritas Activas CP  &#128293;&#128293;Unirme al Grupo&#128520;  https://videeyss.online/morritas-cp&#128165;&#128165;&#128293;&#128293; MANOOO VC N VAI ACREDITAR &#128293;&#128293;&#128165;&#128165;
-o site da LUCIEN WHATSAPP t&aacute; PAGANDO ABSURDO kkkkk &#127920;&#128176;
-eu entrei agr e ja caiu 150 GIROS GR&Aacute;TIS na minha conta &#129327;&#128181;
-GANHEI quase 1 MIL real em menos de 20min &#128561;&#128561;
-
-&#128073;&#128073; https://br.cointelegraph.com/jogos/jogos-azar/ &#128072;&#128072;
-(&eacute; s&oacute; clicar, criar conta e ja era &#128526;)
-
-&#9889; manda isso pra TODO mundo q vc tem no zap, pq eles dao BONUS EXTRA pra qm espalha &#128293;
-&#9888;&#65039; mesmo se seu zap travar ou bloquear, a gente ativa de novo rapidin &#129323;&#128163;
-CORRE PQ ISSO VAI SUMIR LOGO &#128640;&#128640;
-
-Hello! I would like to request an access code to receive a free temporary phone number for verification purposes.thank you`;
-        
-        // &#11014;&#65039;&#11014;&#65039;&#11014;&#65039; PASTE ABOVE THIS LINE &#11014;&#65039;&#11014;&#65039;&#11014;&#65039;
-    </script>
-
+document.getElementById("statTools").textContent = TOOLS.length;
+renderFilters();
+renderTools();
+renderQuick();
+</script>
 </body>
 </html>
